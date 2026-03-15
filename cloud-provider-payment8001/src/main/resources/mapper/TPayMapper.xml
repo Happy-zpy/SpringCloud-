@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.atguigu.cloud.payment.mapper.TPayMapper">
+
+    <resultMap id="TPayMap" type="com.atguigu.cloud.TPay" autoMapping="true"/>
+
+    <sql id="column">
+        id,pay_no,order_no,userId,amount
+    </sql>
+    <insert id="insert">
+        insert into t_pay(id,
+                          pay_no,
+                          order_no,
+                          user_id,
+                          amount,
+                          deleted,
+                          create_time,
+                          update_time)
+        VALUES (#{id},
+                #{payNo},
+                #{orderNo},
+                #{userId},
+                #{amount},
+                0,
+                now(),
+                now())
+    </insert>
+
+    <update id="update">
+        update t_pay set
+        <if test="payNo != null and payNo != ''">
+            pay_no = #{payNo},
+        </if>
+        <if test="orderNo != null and orderNo != ''">
+            order_no = #{orderNo},
+        </if>
+        <if test="userId != null and userId != ''">
+            user_id = #{userId},
+        </if>
+        <if test="amount != null and amount != ''">
+            amount = #{amount},
+        </if>
+            update_time = now()
+        <!-- 关键：添加WHERE条件，指定更新的记录（以主键id为例，必传，防止全表更新） -->
+        WHERE
+        id = #{id}
+    </update>
+
+    <update id="delete">
+        update t_pay set
+                         deleted = 1,
+                         update_time = now()
+        WHERE
+        id = #{id}
+    </update>
+
+    <select id="getById" resultMap="TPayMap">
+        SELECT * FROM t_pay
+        WHERE id = #{id}
+        AND deleted = 0  <!-- 过滤已删除记录，仅返回未删除的 -->
+    </select>
+
+    <select id="selectAll" resultMap="TPayMap">
+        SELECT *
+            FROM t_pay
+        where deleted = 0  <!-- 过滤已删除记录，仅返回未删除的 -->
+    </select>
+
+
+</mapper>

@@ -1,0 +1,46 @@
+
+## mysql8.0
+#spring:
+#  data:
+#    redis:
+#      host: 192.168.1.133
+#      port: 6379
+#      password: Zpy@123456
+#  datasource:
+#    username: root
+#    password: Zpy@123456
+#    url: jdbc:mysql://192.168.1.133:3306/db2024?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=Asia/Shanghai
+#    driver-class-name:
+#    type: com.mysql.cj.jdbc.MysqlConnectionPoolDataSource
+
+
+
+
+
+
+#t_pay表包名
+package.name=com.atguigu.cloud
+  
+  # mysql8.0
+#jdbc.driverClass = com.mysql.cj.jdbc.Driver
+#jdbc.url= jdbc:mysql://192.168.1.133:3306/db2024?characterEncoding=utf8&useSSL=false&serverTimezone=GMT%2B8&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true
+#jdbc.user = root
+#jdbc.password =Zpy@123456
+
+ seata_order
+jdbc.driverClass = com.mysql.cj.jdbc.Driver
+jdbc.url = jdbc:mysql://192.168.1.133:3306/seata_order?characterEncoding=utf8&useSSL=false&serverTimezone=GMT%2B8&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true
+jdbc.user = root
+jdbc.password =Zpy@123456
+
+# seata_storage
+#jdbc.driverClass = com.mysql.cj.jdbc.Driver
+#jdbc.url = jdbc:mysql://192.168.1.133:3306/seata_storage?characterEncoding=utf8&useSSL=false&serverTimezone=GMT%2B8&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true
+#jdbc.user = root
+#jdbc.password =Zpy@123456
+
+# seata_account
+#jdbc.driverClass = com.mysql.cj.jdbc.Driver
+#jdbc.url = jdbc:mysql://192.168.1.133:3306/seata_account?characterEncoding=utf8&useSSL=false&serverTimezone=GMT%2B8&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true
+#jdbc.user = root
+#jdbc.password =Zpy@123456

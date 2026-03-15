@@ -1,0 +1,10 @@
+#spring:
+#  cloud:
+#    openfeign:
+#      client:
+#        config:
+#          default:
+#            contract: org.springframework.cloud.openfeign.support.SpringMvcContract
+#    alibaba:
+#      sentinel:
+#        enabled: true # 开启Sentinel

@@ -1,0 +1,37 @@
+
+
+
+spring:
+  profiles:
+    active: prod
+  data:
+    redis:
+      host: 192.168.1.133
+      port: 6379
+      password: Zpy@123456
+  datasource:
+    username: root
+    password: Zpy@123456
+    url: jdbc:mysql://192.168.1.133:3306/db2024?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=Asia/Shanghai
+    driver-class-name:
+    type: com.mysql.cj.jdbc.MysqlConnectionPoolDataSource
+debug: true
+server:
+  port: 8001
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml # 精准匹配resources/mapper下的所有XML
+  type-aliases-package: com.atguigu.cloud.payment.entities
+  configuration:
+    map-underscore-to-camel-case: true
+
+# ========================zipkin===================
+management:
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans
+  tracing:
+    sampling:
+      probability: 1.0 #采样率默认为0.1(0.1就是10次只能有一次被记录下来)，值越大收集越及时。
+
+
